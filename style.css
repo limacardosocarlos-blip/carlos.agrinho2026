@@ -1,0 +1,316 @@
+/* ==========================================================================
+   1. VARIÁVEIS DO DESIGN SYSTEM (:ROOT)
+   ========================================================================== */
+:root {
+    /* Cores */
+    --primary-color: #721c24;
+    --primary-light: #f8d7da;
+    --dark-color: #1a1a1a;
+    --light-color: #f9f9f9;
+    --white: #ffffff;
+    --text-color: #333333;
+    --text-light: #666666;
+    
+    /* Tipografia (Escala Relativa para Acessibilidade) */
+    --base-font-size: 1rem;
+    --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+    /* Layout & Espaçamentos */
+    --spacing-sm: 0.5rem;
+    --spacing-md: 1rem;
+    --spacing-lg: 2rem;
+    --spacing-xl: 4rem;
+    --radius: 8px;
+    --transition-smooth: all 0.3s ease;
+}
+
+/* Modo de Alto Contraste */
+body.high-contrast {
+    --primary-color: #ffff00;
+    --primary-light: #000000;
+    --dark-color: #000000;
+    --light-color: #000000;
+    --white: #000000;
+    --text-color: #ffffff;
+    --text-light: #ffffff;
+    border: 2px solid #ffff00;
+}
+
+/* ==========================================================================
+   2. RESETS E CONFIGURAÇÕES GERAIS
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-family);
+    font-size: var(--base-font-size);
+    line-height: 1.6;
+    color: var(--text-color);
+    background-color: var(--white);
+    transition: var(--transition-smooth);
+}
+
+.section-padding {
+    padding: var(--spacing-xl) var(--spacing-md);
+}
+
+.bg-light {
+    background-color: var(--light-color);
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: var(--spacing-xl);
+    font-size: 2rem;
+    color: var(--primary-color);
+}
+
+/* ==========================================================================
+   3. BARRA DE ACESSIBILIDADE E ELEMENTOS ACESSÍVEIS
+   ========================================================================== */
+.accessibility-bar {
+    background-color: var(--dark-color);
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--spacing-md);
+    padding: var(--spacing-sm) var(--spacing-md);
+}
+
+.accessibility-bar button {
+    background: transparent;
+    border: 1px solid var(--white);
+    color: var(--white);
+    padding: 4px 8px;
+    cursor: pointer;
+    border-radius: var(--radius);
+}
+
+.accessibility-bar button:focus, 
+a:focus, 
+button:focus {
+    outline: 3px solid #005fcc; /* Foco visível essencial para UX */
+}
+
+/* ==========================================================================
+   4. LAYOUT: HEADER & NAV
+   ========================================================================== */
+.main-header {
+    background-color: var(--white);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-container {
+    display: flex;
+    flex-direction: column; /* Mobile-First */
+    align-items: center;
+    padding: var(--spacing-md);
+    gap: var(--spacing-md);
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    text-decoration: none;
+    color: var(--primary-color);
+}
+
+.main-nav ul {
+    display: flex;
+    list-style: none;
+    gap: var(--spacing-md);
+}
+
+.main-nav a {
+    text-decoration: none;
+    color: var(--text-color);
+    font-weight: 600;
+}
+
+/* ==========================================================================
+   5. COMPONENTE: HERO SECTION
+   ========================================================================== */
+.hero {
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=1469') center/cover no-repeat;
+    height: 60vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    padding: var(--spacing-md);
+}
+
+.hero h1 { font-size: 2.5rem; margin-bottom: var(--spacing-md); }
+.hero p { font-size: 1.2rem; margin-bottom: var(--spacing-lg); }
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: white !important;
+    padding: var(--spacing-md) var(--spacing-lg);
+    text-decoration: none;
+    border-radius: var(--radius);
+    font-weight: bold;
+    display: inline-block;
+}
+
+/* ==========================================================================
+   6. COMPONENTE: CARROSSEL (FLEXBOX)
+   ========================================================================== */
+.carousel-container {
+    position: relative;
+    max-width: 800px;
+    margin: 0 auto;
+    overflow: hidden;
+}
+
+.carousel {
+    display: flex;
+    transition: transform 0.5s ease-in-out;
+}
+
+.carousel-item {
+    min-width: 100%;
+    padding: var(--spacing-md);
+}
+
+.card-nobre {
+    background: var(--light-color);
+    border-radius: var(--radius);
+    padding: var(--spacing-lg);
+    text-align: center;
+    border: 1px solid rgba(0,0,0,0.1);
+}
+
+.carousel-controls {
+    display: flex;
+    justify-content: space-between;
+    position: absolute;
+    top: 50%;
+    width: 100%;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+.carousel-controls button {
+    background: rgba(0,0,0,0.5);
+    color: white;
+    border: none;
+    padding: var(--spacing-md);
+    cursor: pointer;
+    pointer-events: auto;
+}
+
+/* ==========================================================================
+   7. COMPONENTE: GRID DE CORTES (CRIAR/EDITAR COLOUNAS AQUI)
+   ========================================================================== */
+.tab-container {
+    display: flex;
+    justify-content: center;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-lg);
+}
+
+.tab-container button {
+    padding: var(--spacing-sm) var(--spacing-md);
+    cursor: pointer;
+    background: var(--light-color);
+    border: 1px solid var(--text-light);
+}
+
+.tab-container button[aria-selected="true"] {
+    background: var(--primary-color);
+    color: white;
+}
+
+/* Edite aqui as colunas do Grid para Responsividade */
+.grid-cortes {
+    display: grid;
+    grid-template-columns: 1fr; /* Padrão Mobile: 1 coluna */
+    gap: var(--spacing-lg);
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* ==========================================================================
+   8. COMPONENTE: ACORDEÃO (EXPANDABLES)
+   ========================================================================== */
+.accordion-container {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.accordion-item {
+    border-bottom: 1px solid var(--text-light);
+    margin-bottom: var(--spacing-sm);
+}
+
+.accordion-header {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    padding: var(--spacing-md);
+    background: none;
+    border: none;
+    text-align: left;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    color: var(--text-color);
+}
+
+.accordion-content {
+    padding: var(--spacing-md);
+}
+
+/* ==========================================================================
+   9. ANIMAÇÕES DE ENTRADA (SCROLL REVEAL) & FOOTER
+   ========================================================================== */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.main-footer {
+    background-color: var(--dark-color);
+    color: var(--white);
+    text-align: center;
+    padding: var(--spacing-lg);
+}
+
+/* ==========================================================================
+   10. MEDIA QUERIES (BREAKPOINTS)
+   ========================================================================== */
+@media (min-width: 768px) {
+    .header-container {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+    
+    /* Mudança dinâmica de colunas no Tablet/Desktop */
+    .grid-cortes {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1024px) {
+    .grid-cortes {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}

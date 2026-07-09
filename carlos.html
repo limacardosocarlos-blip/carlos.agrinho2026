@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cortes Nobres | Experiência Gastronômica</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="accessibility-bar" role="toolbar" aria-label="Ferramentas de Acessibilidade">
+        <button id="btn-contrast" aria-label="Alternar Alto Contraste">🌓 Alto Contraste</button>
+        <button id="btn-font-decrease" aria-label="Diminuir tamanho da fonte">A-</button>
+        <button id="btn-font-increase" aria-label="Aumentar tamanho da fonte">A+</button>
+    </div>
+
+    <header class="main-header">
+        <div class="header-container">
+            <a href="#" class="logo" aria-label="Cortes Nobres Home">🥩 Premium Cuts</a>
+            <nav class="main-nav" aria-label="Navegação Principal">
+                <ul>
+                    <li><a href="#destaques">Destaques</a></li>
+                    <li><a href="#menu-cortes">Nossos Cortes</a></li>
+                    <li><a href="#preparo">Dicas de Preparo</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero" aria-label="Introdução">
+            <div class="hero-content reveal">
+                <h1>A Arte do Churrasco em Cortes Nobres</h1>
+                <p>Descubra a seleção das carnes mais macias, suculentas e saborosas do mundo gastronômico.</p>
+                <a href="#menu-cortes" class="btn-primary">Explorar Cortes</a>
+            </div>
+        </section>
+
+        <section id="destaques" class="section-padding reveal" aria-labelledby="title-destaques">
+            <h2 id="title-destaques" class="section-title">Os Favoritos dos Chefs</h2>
+            
+            <div class="carousel-container">
+                <div class="carousel" id="carousel-cards" role="region" aria-live="polite" aria-label="Carrossel de Destaques">
+                    </div>
+                <div class="carousel-controls">
+                    <button id="carousel-prev" aria-label="Slide anterior">❮</button>
+                    <button id="carousel-next" aria-label="Próximo slide">❯</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="menu-cortes" class="section-padding reveal" aria-labelledby="title-cortes">
+            <h2 id="title-cortes" class="section-title">Menu de Cortes</h2>
+            
+            <div role="tablist" aria-label="Categorias de Carnes" class="tab-container">
+                <button role="tab" aria-selected="true" aria-controls="panel-todos" id="tab-todos">Todos</button>
+                <button role="tab" aria-selected="false" aria-controls="panel-bovina" id="tab-bovina">Bovina</button>
+                <button role="tab" aria-selected="false" aria-controls="panel-ovina" id="tab-ovina">Ovina</button>
+            </div>
+
+            <div id="panel-todos" role="tabpanel" aria-labelledby="tab-todos">
+                <div class="grid-cortes" id="grid-cortes-container">
+                    </div>
+            </div>
+        </section>
+
+        <section id="preparo" class="section-padding bg-light reveal" aria-labelledby="title-preparo">
+            <h2 id="title-preparo" class="section-title">Segredos do Preparo</h2>
+            <div class="accordion-container">
+                
+                <div class="accordion-item">
+                    <button class="accordion-header" aria-expanded="false" aria-controls="accordion-content-1" id="accordion-btn-1">
+                        <span>Como selar a carne perfeitamente?</span>
+                        <span class="icon" aria-hidden="true">+</span>
+                    </button>
+                    <div id="accordion-content-1" class="accordion-content" role="region" aria-labelledby="accordion-btn-1" hidden>
+                        <p>Aqueça a grelha ou frigideira até estar extremamente quente. Adicione a carne e não mexa por 2 a 3 minutos para criar aquela crosta dourada saborosa (Reação de Maillard). Vire apenas uma vez.</p>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <button class="accordion-header" aria-expanded="false" aria-controls="accordion-content-2" id="accordion-btn-2">
+                        <span>Por que o tempo de descanso é crucial?</span>
+                        <span class="icon" aria-hidden="true">+</span>
+                    </button>
+                    <div id="accordion-content-2" class="accordion-content" role="region" aria-labelledby="accordion-btn-2" hidden>
+                        <p>Deixar a carne descansar por 3 a 5 minutos após grelhar permite que os sucos internos se redistribuam uniformemente. Se você cortar imediatamente, toda a suculência vai embora no prato.</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <p>&copy; 2026 Premium Cuts. Desenvolvido com foco em UX e Acessibilidade.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
